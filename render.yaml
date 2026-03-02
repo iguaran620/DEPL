@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: pulse-server-sim
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    autoDeploy: true
+    envVars:
+      - key: MONGODB_DB
+        value: pulse_sim
+      - key: MONGODB_COLLECTION
+        value: pulses
+      - key: SIMULATE_RANDOM_PULSES
+        value: "true"
